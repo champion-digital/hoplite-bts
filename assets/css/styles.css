@@ -34,13 +34,13 @@ em { font-style: italic; color: var(--orange); }
 
 /* Header */
 .nav { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding-block: 30px; }
-/* Optical balance: both logos sit on one baseline, and the Behind the Shield logo is sized to the
-   Hoplite letters (not to the spear, which rises above them). The gap before the rule is a touch
-   wider because the italic E leans toward it. */
-.lockup { display: flex; align-items: flex-end; }
-.lockup .wordmark { height: 36px; width: auto; margin-right: 16px; }
-.lockup .rule { width: 1px; height: 36px; margin-right: 16px; background: rgba(255, 255, 255, .35); }
-.lockup .bts { height: 50px; width: auto; }
+/* Optical centring: the HOPLITE letters (not the spear tip, which rises above them) are centred on the
+   Behind the Shield logo. The letters fill the lower 65% of the wordmark, so their middle sits 67.6% down
+   it: the wordmark is pushed down by half the logo height minus that. The rule spans the logo. */
+.lockup { display: flex; align-items: flex-start; --logo: 50px; --mark: 36px; }
+.lockup .wordmark { height: var(--mark); width: auto; margin-right: 16px; margin-top: calc(var(--logo) / 2 - var(--mark) * .676); }
+.lockup .rule { width: 1px; height: var(--logo); margin-right: 16px; background: rgba(255, 255, 255, .35); }
+.lockup .bts { height: var(--logo); width: auto; }
 .caps, .nav-links, .dateline { font: 500 12px/15px var(--display); letter-spacing: .16em; text-transform: uppercase; }
 .nav-links { display: flex; align-items: center; gap: 36px; color: var(--soft); }
 .nav-links a:not(.btn-outline):hover, .footer-links a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }
@@ -55,7 +55,7 @@ em { font-style: italic; color: var(--orange); }
 .menu nav { display: flex; flex-direction: column; gap: 6px; margin-top: 56px; }
 .menu nav a { padding: 10px 0; font: 300 34px/1.1 var(--display); letter-spacing: -.035em; color: var(--white); }
 .menu .btn { margin-top: 36px; align-self: flex-start; }
-.menu .lockup .wordmark { margin-right: 0; }
+.menu .lockup .wordmark { margin: 0; }
 
 /* Photo header (edition and archive) */
 .hero { position: relative; overflow: hidden; }
@@ -169,7 +169,7 @@ h2.section { font-size: clamp(34px, 3.89vw, 56px); line-height: 1.04; letter-spa
 .nameplate-sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(17, 17, 17, .55), rgba(17, 17, 17, .35) 55%, var(--night)); }
 .nameplate > .wrap { position: relative; z-index: 2; }
 .nameplate .nav { padding-block: 30px 0; min-height: 69px; }
-.nameplate .nav .lockup .wordmark { height: 26px; margin-right: 0; }
+.nameplate .nav .lockup .wordmark { height: 26px; margin: 0; }
 .masthead { display: flex; justify-content: center; padding-block: clamp(36px, 3.54vw, 51px) clamp(34px, 3.4vw, 49px); }
 .masthead img { width: clamp(210px, 20.14vw, 290px); height: auto; }
 .dateline { display: flex; justify-content: space-between; gap: 8px 24px; padding-block: 19px 20px; border-block: 1px solid rgba(255, 255, 255, .16); color: var(--body); }
@@ -235,9 +235,8 @@ h2.section { font-size: clamp(34px, 3.89vw, 56px); line-height: 1.04; letter-spa
 @media (max-width: 760px) {
   .wide { display: none; }
   .nav { padding-block: 22px; }
-  .lockup .wordmark { height: 29px; margin-right: 13px; }
-  .lockup .rule { height: 29px; margin-right: 13px; }
-  .lockup .bts { height: 44px; }
+  .lockup { --logo: 44px; --mark: 29px; }
+  .lockup .wordmark, .lockup .rule { margin-right: 13px; }
   .nameplate { padding-bottom: 8px; }
   .nameplate .nav { padding-block: 14px 0; min-height: 0; }
   .masthead { padding-top: 26px; }
