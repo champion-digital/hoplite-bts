@@ -86,8 +86,8 @@ def head(title, desc, page=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{BASE}{page}">
-<meta property="og:image" content="{BASE}assets/img/share-card.png">
-<meta property="og:image:secure_url" content="{BASE}assets/img/share-card.png">
+<meta property="og:image" content="{BASE}assets/img/share-card-2.png">
+<meta property="og:image:secure_url" content="{BASE}assets/img/share-card-2.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -95,43 +95,49 @@ def head(title, desc, page=""):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
-<meta name="twitter:image" content="{BASE}assets/img/share-card.png">
-<link rel="image_src" href="{BASE}assets/img/share-card.png">
+<meta name="twitter:image" content="{BASE}assets/img/share-card-2.png">
+<link rel="image_src" href="{BASE}assets/img/share-card-2.png">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
 """
 
 
-LOCKUP = """<a class="lockup" href="index.html" aria-label="Behind the Shield, from Hoplite. Home">
-      <img class="wordmark" src="assets/img/hoplite-wordmark.svg" alt="Hoplite" width="642" height="147">
-      <span class="rule"></span>
-      <img class="bts" src="assets/img/bts-logo.svg" alt="Behind the Shield" width="165" height="61">
-    </a>"""
+WORDMARK = '<img class="wordmark" src="assets/img/hoplite-wordmark.svg" alt="Hoplite" width="642" height="147">'
+LOGO = '<img class="bts" src="assets/img/bts-masthead.png" alt="Behind the Shield" width="1400" height="983">'
 
-NAV = f"""<div class="wrap nav">
-    {LOCKUP}
+
+def nav(front=False):
+    """Top bar. The front page shows the Hoplite wordmark alone (the masthead sits right below it);
+    inner pages show the wordmark with the Behind the Shield logo."""
+    brand = (f'<a class="lockup" href="{SITE}" target="_blank" rel="noopener" aria-label="Hoplite">{WORDMARK}</a>' if front else
+             f'<a class="lockup" href="index.html" aria-label="Behind the Shield, from Hoplite. Front page">{WORDMARK}<span class="rule"></span>{LOGO}</a>')
+    return f"""<div class="wrap nav">
+    {brand}
     <nav class="nav-links" aria-label="Main">
-      <a href="editions.html">All editions</a>
+      <a href="index.html#editions">All editions</a>
+      <a href="#subscribe">Subscribe</a>
       <a href="{SITE}" target="_blank" rel="noopener">shiphoplite.com</a>
-      <a class="btn small" href="#subscribe">Subscribe</a>
+      <a class="btn-outline" href="{CONTACT}" target="_blank" rel="noopener">Talk to Hoplite</a>
     </nav>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
   </div>"""
 
+
 MENU = f"""<div class="menu" role="dialog" aria-label="Menu">
   <div class="menu-top">
-    {LOCKUP}
+    <a class="lockup" href="index.html" aria-label="Behind the Shield. Front page">{WORDMARK}</a>
     <button class="menu-close" type="button" aria-label="Close menu">&times;</button>
   </div>
   <nav aria-label="Menu">
-    <a href="index.html">Latest edition</a>
-    <a href="editions.html">All editions</a>
+    <a href="index.html">This week's edition</a>
+    <a href="index.html#editions">All editions</a>
     <a href="{SITE}" target="_blank" rel="noopener">shiphoplite.com</a>
+    <a href="{CONTACT}" target="_blank" rel="noopener">Talk to Hoplite</a>
   </nav>
   <a class="btn" href="#subscribe">Subscribe</a>
 </div>
@@ -172,7 +178,7 @@ FOOTER = f"""<footer class="footer deep">
         <p class="tagline display">Shield to shield, every mile.</p>
       </div>
       <nav class="footer-links" aria-label="Footer">
-        <a href="editions.html">All editions</a>
+        <a href="index.html#editions">All editions</a>
         <a href="#subscribe">Subscribe</a>
         <a href="{SITE}" target="_blank" rel="noopener">shiphoplite.com</a>
         <a href="{CONTACT}" target="_blank" rel="noopener">Talk to Hoplite</a>
@@ -204,88 +210,96 @@ def figure(num, cap):
 
 
 # ---------------------------------------------------------------- home
+def nb(s):
+    """Keep "all-in" on one line."""
+    return s.replace("all-in", '<span class="nb">all-in</span>')
+
+
 def home():
-    cards_html = "\n".join(f"""      <a class="card" href="{EDITION}">
-        <img class="photo" src="assets/img/editions/wk{wk}.jpg" alt="{e(INFO[wk]['alt'])}" loading="lazy">
-        <p class="small-meta">{e(long_date(d))}</p>
-        <h3 class="display">{e(t)}</h3>
-        {tags(wk)}
-      </a>""" for wk, d, t in ARCHIVE[0][1][1:4])
-    return head("Behind the Shield. Hoplite's weekly freight brief", "What moved in freight this week, why it matters to your network and what to do about it. Six minutes, every Monday.") + MENU + f"""<header>
-  {NAV}
-  <div class="wrap masthead">
-    <h1><img class="big-logo" src="assets/img/bts-logo.svg" alt="Behind the Shield" width="165" height="61"></h1>
-    <div class="about">
-      <p>What moved in freight this week, why it matters to your network and what to do about it. Six minutes, every Monday.</p>
-      {meta(f"{COUNT} editions since April 2026")}
-    </div>
+    tiles = "\n".join(f"""      <a class="tile" href="{EDITION}">
+        <img src="assets/img/editions/wk{wk}.jpg" alt="{e(INFO[wk]['alt'])}" loading="lazy">
+        <span class="tile-title display">{e(t)}</span>
+        <span class="tile-date">{e(MONTHS[d.split()[0]] + ' ' + d.split()[1])}</span><span class="tile-arrow" aria-hidden="true">&rarr;</span>
+      </a>""" for _, rows in ARCHIVE for wk, d, t in rows if wk != "48")
+    stories = ["Dry van rates went up into Thanksgiving, and it wasn't because of more freight",
+               "The Q3 scoreboard: carriers said no to 1 in 7 loads, and it wasn't a boom that made them",
+               "The paradox: rates are double last year's tightness, and carriers are still going broke",
+               "What to do this week: three to do now, two to watch"]
+    stories_html = "\n".join(f'        <li><b>{i}</b><span>{e(s)}</span></li>' for i, s in enumerate(stories, 1))
+    nums = [("$2.27 a mile", "Dry van linehaul. Up 5¢ week over week, $3.11 all-in (DAT)."),
+            ("+9%", "Truck postings, week over week, while demand slipped."),
+            ("+48%", "Spot rates against a year ago (FTR). The floor is real.")]
+    nums_html = "\n".join(f'      <div class="keynum"><p class="num display">{e(n)}</p><p class="cap">{nb(e(c))}</p></div>' for n, c in nums)
+    return head("Behind the Shield. Hoplite's weekly field brief for shippers", "What moved in freight this week, why it matters to your network and what to do about it. Six minutes, every Monday.") + MENU + f"""<header class="nameplate">
+  <div class="nameplate-sky"><img src="assets/img/sky-band.jpg" alt=""></div>
+  {nav(front=True)}
+  <div class="wrap">
+    <h1 class="masthead"><img src="assets/img/bts-masthead.png" alt="Behind the Shield" width="1400" height="983"></h1>
+    <p class="dateline"><span>Monday, November 23, 2026</span><span>The weekly field brief for shippers</span><span>{COUNT} editions since April 2026</span></p>
   </div>
 </header>
 <main>
-<section class="wrap latest">
-  <a href="{EDITION}"><img class="photo" src="assets/img/wk48.jpg" alt="A crowded truck stop at night seen from above, one truck pulling out toward the highway"></a>
-  <div class="latest-text">
-    <div class="left">
-      {meta("Latest edition", "November 23, 2026")}
+<section class="wrap lead-section">
+  <div class="lead">
+    <div class="lead-story">
       <h2 class="display"><a href="{EDITION}">Thanksgiving flipped the tape: rates rose <em>even as 9% more trucks showed up.</em></a></h2>
+      <p class="standfirst">More trucks came looking for work. Less freight needed moving. Prices went up anyway. That's the holiday doing what holidays do, landing on top of a cost floor that isn't going anywhere.</p>
+      <div class="read"><a class="btn" href="{EDITION}">Read the brief <span aria-hidden="true">&rarr;</span></a><span class="small-meta">6 min read</span></div>
+    </div>
+    <div class="lead-side">
+      <a href="{EDITION}"><img class="photo" src="assets/img/wk48.jpg" alt="A crowded truck stop at night seen from above, one truck pulling out toward the highway"></a>
       {tags(48)}
     </div>
-    <div class="right">
-      <p>More trucks came looking for work. Less freight needed moving. Prices went up anyway. And Q3's numbers just handed you the only math that matters for your 2027 bid.</p>
-      <div class="read"><a class="btn" href="{EDITION}">Read the brief <span aria-hidden="true">&rarr;</span></a><span class="small-meta">6 min read</span></div>
+  </div>
+  <div class="keynums">
+{nums_html}
+  </div>
+  <div class="our-read">
+    <div>
+      <p class="line display">Trucks came back and rates went up anyway. That is not demand. <em>That is the holiday landing on a cost floor.</em></p>
+      <p class="assessment"><b>Our read.</b> When prices rise while supply grows, you're not watching a demand story, you're watching a holiday land on a hard cost floor. Pay this week's premium like a toll: annoying, temporary, unavoidable. But budget for the floor like it's permanent. Because it is.</p>
+    </div>
+  </div>
+  <nav class="in-edition" aria-label="In this edition">
+    <h2 class="caps">In this edition</h2>
+    <ol>
+{stories_html}
+    </ol>
+  </nav>
+  <div class="signup" id="subscribe">
+    <div class="copy">
+      <h2 class="display">Get it every Monday.</h2>
+      <p>What moved in freight, why it matters to your network and what to do about it. Six minutes, in your inbox.</p>
+    </div>
+    <div>
+      <form class="form" action="#" method="post">
+        <input type="email" name="email" placeholder="Work email" aria-label="Work email" required>
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+      <p class="form-note" role="status"></p>
     </div>
   </div>
 </section>
-<section class="wrap recent">
-  <div class="recent-inner">
-    <div class="recent-head">
-      <h2 class="display">Recent editions</h2>
-      <a class="more" href="editions.html">All {COUNT} editions &nbsp;&rarr;</a>
-    </div>
-    <div class="cards">
-{cards_html}
-    </div>
+<section class="wrap every" id="editions">
+  <div class="every-head">
+    <h2 class="display">Every edition</h2>
+    <span class="caps">Since April 2026</span>
+  </div>
+  <div class="tiles">
+{tiles}
   </div>
 </section>
 </main>
-""" + SUBSCRIBE + CLOSING + FOOTER
+""" + FOOTER
 
 
 # ---------------------------------------------------------------- archive
 def editions():
-    groups = []
-    for month, rows in ARCHIVE:
-        rows_html = "\n".join(f"""        <a class="row" href="{EDITION}">
-          <span class="date">{e(d)}</span>
-          <span class="main">
-            <span class="title display">{e(t)}</span>
-            <span class="reveal"><span class="reveal-inner">
-              <span class="dek">{e(INFO[wk]['dek'])}</span>
-              {tags(wk)}
-            </span></span>
-          </span>
-          <span class="media"><img src="assets/img/editions/wk{wk}.jpg" alt="{e(INFO[wk]['alt'])}" loading="lazy"><span class="arrow" aria-hidden="true">&rarr;</span></span>
-        </a>""" for wk, d, t in rows)
-        groups.append(f"""    <section class="month">
-      <h2 class="display">{e(month)}</h2>
-      <div class="rows">
-{rows_html}
-      </div>
-    </section>""")
-    return head("All editions. Behind the Shield", f"Every edition of Behind the Shield, Hoplite's weekly freight brief, since April 2026. {COUNT} editions.", "editions.html") + MENU + f"""<header class="hero short">
-  <div class="hero-photo"><img src="assets/img/overpass.jpg" alt="An interstate at night seen from an overpass, every lane streaked with light"></div>
-  {NAV}
-  <div class="wrap hero-text">
-    <h1 class="headline display">Every edition, <em>since April 2026.</em></h1>
-    {meta(f"{COUNT} editions", "A new one every Monday")}
-  </div>
-</header>
-<main>
-  <div class="wrap editions">
-""" + "\n".join(groups) + """
-  </div>
-</main>
-""" + SUBSCRIBE + CLOSING + FOOTER
+    """The archive lives on the front page now. This page only forwards old links."""
+    return head("All editions. Behind the Shield", f"Every edition of Behind the Shield since April 2026. {COUNT} editions.", "editions.html").replace("</head>", '<meta http-equiv="refresh" content="0; url=index.html#editions">\n</head>') + """<p style="padding:40px;font-family:sans-serif;color:#fff"><a href="index.html#editions" style="color:#fff">All editions are on the front page.</a></p>
+</body>
+</html>
+"""
 
 
 # ---------------------------------------------------------------- edition (Week 47)
@@ -323,7 +337,7 @@ def edition():
     numbers_html = "\n".join(f'      <div class="number"><p class="num display">{e(n)}</p><p class="label">{e(l)}</p><p class="cap">{e(c)}</p></div>' for n, l, c in numbers)
     return head("Trucking's sticker price just tied its all-time record. Behind the Shield, November 16, 2026", "Contract van rates hit $3.28 a mile in October, matching the May 2022 record, while freight volume fell. From Hoplite's weekly freight brief.", "edition.html") + MENU + f"""<header class="hero">
   <div class="hero-photo"><img src="assets/img/wk47.jpg" alt="A long-nose semi truck on a snowy highway at night"></div>
-  {NAV}
+  {nav()}
   <div class="wrap hero-text">
     <h1 class="headline display">Trucking's sticker price just tied its all-time record, <em>with less freight on the road.</em></h1>
     {meta("November 16, 2026", "6 min read")}
@@ -408,7 +422,7 @@ def edition():
       <h3 class="display">The inversion is over: spot crosses back under contract.</h3>
     </div>
   </a>
-  <a class="more orange" href="editions.html">All {COUNT} editions &nbsp;&rarr;</a>
+  <a class="more orange" href="index.html#editions">All {COUNT} editions &nbsp;&rarr;</a>
 </section>
 """ + CLOSING + FOOTER
 
