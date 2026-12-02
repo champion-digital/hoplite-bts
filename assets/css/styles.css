@@ -37,8 +37,9 @@ em { font-style: italic; color: var(--orange); }
 /* Optical centring: the HOPLITE letters (not the spear tip, which rises above them) are centred on the
    Behind the Shield logo. The letters fill the lower 65% of the wordmark, so their middle sits 67.6% down
    it: the wordmark is pushed down by half the logo height minus that. The rule spans the logo. */
-.lockup { display: flex; align-items: flex-start; --logo: 50px; --mark: 36px; }
-.lockup .wordmark { height: var(--mark); width: auto; margin-right: 16px; margin-top: calc(var(--logo) / 2 - var(--mark) * .676); }
+.lockup { display: flex; align-items: flex-start; --logo: 64px; --mark: 36px; }
+/* Behind the Shield badge: the HOPLITE letters (67.6% down the wordmark) sit on the SHIELD line (40.85% down the badge). */
+.lockup .wordmark { height: var(--mark); width: auto; margin-right: 16px; margin-top: calc(var(--logo) * .4085 - var(--mark) * .676); }
 .lockup .rule { width: 1px; height: var(--logo); margin-right: 16px; background: rgba(255, 255, 255, .35); }
 .lockup .bts { height: var(--logo); width: auto; }
 .caps, .nav-links, .dateline { font: 500 12px/15px var(--display); letter-spacing: .16em; text-transform: uppercase; }
@@ -170,8 +171,8 @@ h2.section { font-size: clamp(34px, 3.89vw, 56px); line-height: 1.04; letter-spa
 .nameplate > .wrap { position: relative; z-index: 2; }
 .nameplate .nav { padding-block: 30px 0; min-height: 69px; }
 .nameplate .nav .lockup .wordmark { height: 26px; margin: 0; }
-.masthead { display: flex; justify-content: center; padding-block: clamp(36px, 3.54vw, 51px) clamp(34px, 3.4vw, 49px); }
-.masthead img { width: clamp(210px, 20.14vw, 290px); height: auto; }
+.masthead { display: flex; justify-content: center; padding-block: clamp(38px, 4.51vw, 65px) clamp(34px, 3.33vw, 48px); }
+.masthead img { width: clamp(176px, 15.4vw, 222px); height: auto; }
 .dateline { display: flex; justify-content: space-between; gap: 8px 24px; padding-block: 19px 20px; border-block: 1px solid rgba(255, 255, 255, .16); color: var(--body); }
 .dateline span { flex: 1; }
 .dateline span:nth-child(2) { text-align: center; flex: 0 1 auto; }
@@ -235,11 +236,11 @@ h2.section { font-size: clamp(34px, 3.89vw, 56px); line-height: 1.04; letter-spa
 @media (max-width: 760px) {
   .wide { display: none; }
   .nav { padding-block: 22px; }
-  .lockup { --logo: 44px; --mark: 29px; }
+  .lockup { --logo: 52px; --mark: 29px; }
   .lockup .wordmark, .lockup .rule { margin-right: 13px; }
   .nameplate { padding-bottom: 8px; }
   .nameplate .nav { padding-block: 14px 0; min-height: 0; }
-  .masthead { padding-top: 26px; }
+  .masthead { padding-top: 30px; }
   .nameplate .nav .lockup .wordmark { height: 24px; }
   .dateline { flex-direction: column; align-items: center; padding-block: 17px 18px; text-align: center; }
   .dateline span, .dateline span:last-child { flex: none; text-align: center; }
