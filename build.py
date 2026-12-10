@@ -86,8 +86,8 @@ def head(title, desc, page=""):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{BASE}{page}">
-<meta property="og:image" content="{BASE}assets/img/share-card-3.png">
-<meta property="og:image:secure_url" content="{BASE}assets/img/share-card-3.png">
+<meta property="og:image" content="{BASE}assets/img/share-card-4.png">
+<meta property="og:image:secure_url" content="{BASE}assets/img/share-card-4.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -95,8 +95,8 @@ def head(title, desc, page=""):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">
-<meta name="twitter:image" content="{BASE}assets/img/share-card-3.png">
-<link rel="image_src" href="{BASE}assets/img/share-card-3.png">
+<meta name="twitter:image" content="{BASE}assets/img/share-card-4.png">
+<link rel="image_src" href="{BASE}assets/img/share-card-4.png">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -108,7 +108,7 @@ def head(title, desc, page=""):
 
 
 WORDMARK = '<img class="wordmark" src="assets/img/hoplite-wordmark.svg" alt="Hoplite" width="642" height="147">'
-LOGO = '<img class="bts" src="assets/img/bts-badge.png" alt="Behind the Shield" width="1128" height="964">'
+LOGO = '<img class="bts" src="assets/img/bts-badge.png" alt="Behind the Shield" width="1128" height="1056">'
 
 
 def nav(front=False):
@@ -234,7 +234,7 @@ def home():
   <div class="nameplate-sky"><img src="assets/img/sky-band.jpg" alt=""></div>
   {nav(front=True)}
   <div class="wrap">
-    <h1 class="masthead"><img src="assets/img/bts-badge.png" alt="Behind the Shield" width="1128" height="964"></h1>
+    <h1 class="masthead"><img src="assets/img/bts-badge.png" alt="Behind the Shield" width="1128" height="1056"></h1>
     <p class="dateline"><span>Monday, November 23, 2026</span><span>The weekly field brief for shippers</span><span>{COUNT} editions since April 2026</span></p>
   </div>
 </header>

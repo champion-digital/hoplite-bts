@@ -41,7 +41,9 @@ em { font-style: italic; color: var(--orange); }
 /* Behind the Shield badge: the HOPLITE letters (67.6% down the wordmark) sit on the SHIELD line (40.85% down the badge). */
 .lockup .wordmark { height: var(--mark); width: auto; margin-right: 16px; margin-top: calc(var(--logo) * .4085 - var(--mark) * .676); }
 .lockup .rule { width: 1px; height: var(--logo); margin-right: 16px; background: rgba(255, 255, 255, .35); }
-.lockup .bts { height: var(--logo); width: auto; }
+/* The badge's white outline reaches past the shield: the image is 528/482 of --logo tall and hangs over by the
+   outline's depth above and below, so the shield itself keeps the --logo height and the SHIELD line stays put. */
+.lockup .bts { height: calc(var(--logo) * 528 / 482); width: auto; margin-block: calc(var(--logo) * -21 / 482) calc(var(--logo) * -25 / 482); }
 .caps, .nav-links, .dateline { font: 500 12px/15px var(--display); letter-spacing: .16em; text-transform: uppercase; }
 .nav-links { display: flex; align-items: center; gap: 36px; color: var(--soft); }
 .nav-links a:not(.btn-outline):hover, .footer-links a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 4px; }

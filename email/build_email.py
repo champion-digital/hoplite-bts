@@ -208,9 +208,9 @@ def build():
     body = (
         # top line: the web version, for anyone whose mail app shows this badly
         row(f'<p style="margin:0;text-align:right;{font(TEXT, 13, 1.4, MUTE)}"><a href="{WEB_VERSION}" target="_blank" style="color:{MUTE};text-decoration:underline;">Read it on the web</a></p>', pad="18px 24px 0")
-        + spacer(14)
-        + row(img("lockup.png", 266, 64, "Hoplite. Behind the Shield", cls="lockup"))
-        + spacer(24)
+        + spacer(11)   # the badge's white outline reaches 3 px above and 4 px below the 64 px shield
+        + row(img("lockup.png", 268, 71, "Hoplite. Behind the Shield", cls="lockup"))
+        + spacer(20)
         + f'<tr><td bgcolor="{NIGHT}" style="background-color:{NIGHT};">{img("hero.jpg", 600, 300, HERO_ALT, href=WEB_VERSION)}</td></tr>\n'
         + row(f'<h1 class="h1" style="margin:0;{font(DISPLAY, 42, 1.04, WHITE, 300, "letter-spacing:-1.3px;")}">{em(*HEADLINE)}</h1>', pad="4px 24px 0")
         + spacer(20)
